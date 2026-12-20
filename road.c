@@ -23,3 +23,22 @@ int enqueueVehicle(Lane *lane, Vehicle v)
     lane->count++;                      
     return 1;
 }
+void generateVehicles(Road *road, Density d, int time, int *nextId)
+{
+    int rate;
+
+    if (d == LOW)         rate = 10;
+    else if (d == MEDIUM) rate = 25;
+    else                  rate = 45;
+
+    for (int a = 0; a < NUM_APPROACHES; a++) {
+        for (int l = 0; l < LANES_PER_APPROACH; l++) {
+            if (rand() % 100 < rate) {
+                Vehicle v = createVehicle(*nextId, l, time);
+                if (enqueueVehicle(&road->lanes[a][l], v)) {
+                    (*nextId)++;        
+                }
+            }
+        }
+    }
+}
