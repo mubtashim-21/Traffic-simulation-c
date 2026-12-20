@@ -12,3 +12,14 @@ void initRoad(Road *road)
         }
     }
 }
+int enqueueVehicle(Lane *lane, Vehicle v)
+{
+    if (lane->count == MAX_QUEUE) {
+        return 0;                       
+    }
+
+    lane->queue[lane->rear] = v;        
+    lane->rear = (lane->rear + 1) % MAX_QUEUE;   
+    lane->count++;                      
+    return 1;
+}
