@@ -17,7 +17,7 @@ typedef struct {
 } Vehicle;
 
 typedef struct {
-    Vehicle queue[MAX_QUEUE];   // circular queue
+    Vehicle queue[MAX_QUEUE];  
     int front, rear, count;
 } Lane;
 
