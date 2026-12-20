@@ -40,5 +40,22 @@ void generateVehicles(Road *road, Density d, int time, int *nextId)
                 }
             }
         }
+    
+    }
+}
+void displayRoad(const Road *road)
+{
+    const char *names[NUM_APPROACHES] = { "North", "South", "East", "West" };
+
+    for (int a = 0; a < NUM_APPROACHES; a++) {
+        printf("%s approach\n", names[a]);
+        for (int l = 0; l < LANES_PER_APPROACH; l++) {
+            const Lane *lane = &road->lanes[a][l];
+            printf("  Lane %d [%2d]: ", l, lane->count);
+            for (int i = 0; i < lane->count; i++) {
+                printf("#");
+            }
+            printf("\n");
+        }
     }
 }
