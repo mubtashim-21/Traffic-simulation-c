@@ -20,3 +20,14 @@ Vehicle createVehicle(int id, int lane, int time)
     v.waitingTime = 0;
     return v;
 }
+const char *vehicleTypeName(VehicleType t)
+{
+    switch (t) {
+        case MOTORCYCLE: return "Motorcycle";
+        case CAR:        return "Car";
+        case BUS:        return "Bus";
+        case TRUCK:      return "Truck";
+        case AMBULANCE:  return "Ambulance";
+        default:         return "Unknown";
+    }
+}
