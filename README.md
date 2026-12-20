@@ -8,7 +8,7 @@ Language: C
 - Member 3: Tahmid Amin Chowdhury (statistics, reports)
 
 ## Compile
-gcc main.c road.c vehicle.c -o traffic
+gcc -I. -Iinclude main.c vehicle.c road.c src/signal.c -o traffic
 
 ## Run
 ./traffic
