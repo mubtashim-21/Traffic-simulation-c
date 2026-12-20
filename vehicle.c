@@ -10,3 +10,13 @@ VehicleType randomVehicleType(void)
     if (r < 98) return TRUCK;
     return AMBULANCE;
 }
+Vehicle createVehicle(int id, int lane, int time)
+{
+    Vehicle v;
+    v.id = id;
+    v.type = randomVehicleType();
+    v.lane = lane;
+    v.arrivalTime = time;
+    v.waitingTime = 0;
+    return v;
+}
